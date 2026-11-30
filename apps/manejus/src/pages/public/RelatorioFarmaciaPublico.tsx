@@ -446,7 +446,7 @@ export function RelatorioFarmaciaPublico({ token, relatorioInfo }: Props) {
                             <td className="py-2 px-3 text-gray-600">{ROTULO_TIPO[l.tipo_movimentacao] ?? l.tipo_movimentacao}</td>
                             <td className="py-2 px-3 text-gray-600">{ROTULO_ORIGEM[l.origem ?? ''] ?? l.origem ?? '—'}</td>
                             <td className="py-2 px-3 text-gray-600 whitespace-nowrap" style={{ color: l.variacao < 0 ? RED : undefined }}>
-                              {l.tipo_movimentacao === 'reclassificacao' ? '⇄' : l.variacao > 0 ? '+' : ''}{qtd(l.tipo_movimentacao === 'reclassificacao' ? l.quantidade : l.variacao)}
+                              {l.tipo_movimentacao === 'reclassificacao' ? 'Troca de lote ' : l.variacao > 0 ? '+' : ''}{qtd(l.tipo_movimentacao === 'reclassificacao' ? l.quantidade : l.variacao)}
                             </td>
                             <td className="py-2 px-3 text-gray-600 whitespace-nowrap">{l.valor == null ? '—' : formatarMoeda(l.valor)}</td>
                             <td className="py-2 px-3 text-gray-600">{qtd(l.saldo_apos)}</td>
