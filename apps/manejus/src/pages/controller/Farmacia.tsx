@@ -128,7 +128,7 @@ export function Farmacia({ modo }: { modo: 'entrada' | 'saida' }) {
                     <Td>{dataBR(r.data)}</Td>
                     <Td>{ROTULO_TIPO[r.tipo_movimentacao] ?? r.tipo_movimentacao}</Td>
                     <Td>{r.medicamentos?.nome_comercial ?? '-'}{r.medicamentos?.sku && <span className="block text-xs text-content-muted">SKU {r.medicamentos.sku}</span>}</Td>
-                    <Td className={sinal === '−' ? 'text-red-600' : ''}>{sinal} {numero(qtd)} {r.unidade ?? ''}</Td>
+                    <Td className={sinal === '−' ? 'text-red-600' : ''}>{sinal === '⇄' ? 'Troca de lote' : sinal} {numero(qtd)} {r.unidade ?? ''}</Td>
                     <Td>{r.custo_unitario == null ? '—' : moeda(Number(r.custo_unitario))}</Td>
                     <Td>{(() => { const v = valorDoMovimento(r); return v == null ? '—' : moeda(v) })()}</Td>
                     <Td>{[r.lote_produto, r.validade ? dataBR(r.validade) : null].filter(Boolean).join(' · ') || '-'}</Td>

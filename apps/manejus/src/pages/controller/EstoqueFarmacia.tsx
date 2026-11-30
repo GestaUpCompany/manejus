@@ -684,7 +684,7 @@ export function EstoqueFarmacia() {
                         <td className="py-2 pr-3 text-content-muted">{m.tipo_movimentacao === 'reclassificacao'
                           ? `De ${m.lote_origem ?? 'sem lote'} · ${m.validade_origem ? `val. ${dataBR(m.validade_origem)}` : 'sem validade'} para ${m.lote_produto ?? 'sem lote'} · ${m.validade ? `val. ${dataBR(m.validade)}` : 'sem validade'}${m.observacao ? ` · ${m.observacao}` : ''}`
                           : [m.fornecedor, m.lote_produto && `Lote ${m.lote_produto}`, m.validade && `val. ${dataBR(m.validade)}`, m.observacao].filter(Boolean).join(' · ') || '—'}</td>
-                        <td className={`py-2 pr-3 text-right whitespace-nowrap ${m.variacao < 0 ? 'text-red-600' : ''}`}>{sinal} {numero(qtd)} {unidadeNaQuantidade(m.unidade || historico.item.unidade, qtd)}</td>
+                        <td className={`py-2 pr-3 text-right whitespace-nowrap ${m.variacao < 0 ? 'text-red-600' : ''}`}>{sinal === '⇄' ? 'Troca de lote' : sinal} {numero(qtd)} {unidadeNaQuantidade(m.unidade || historico.item.unidade, qtd)}</td>
                         <td className="py-2 pr-3 text-right">{m.custo_unitario == null ? '—' : moeda(Number(m.custo_unitario))}</td>
                         <td className={`py-2 text-right font-semibold ${m.saldo_apos < 0 ? 'text-red-600' : ''}`}>{numero(m.saldo_apos)}</td>
                       </tr>
