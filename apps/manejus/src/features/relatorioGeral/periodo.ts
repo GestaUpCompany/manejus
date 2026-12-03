@@ -38,7 +38,7 @@ export function validarPeriodoRelatorio(dataInicio: string, dataFim: string): st
   if (!dataInicio || !dataFim) return 'Informe a data inicial e a data final.'
   const dias = contarDiasInclusivos(dataInicio, dataFim)
   if (dias === null) return 'A data final deve ser igual ou posterior à data inicial.'
-  if (dias > 31) return 'O período não pode ultrapassar 31 dias.'
+  if (dias > 180) return 'O período não pode ultrapassar 180 dias.'
   return null
 }
 

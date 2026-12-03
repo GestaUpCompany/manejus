@@ -799,6 +799,8 @@ export function EstoqueCombustivel() {
                   <div className="max-h-96 overflow-y-auto space-y-2">
                     {historicoMovs.map((mov) => {
                       const isEntrada = mov.tipo_movimentacao === 'entrada'
+                      const isAjuste = mov.tipo_movimentacao === 'ajuste'
+                      const tipoLabel = isEntrada ? 'Entrada' : isAjuste ? 'Ajuste' : 'Saída'
                       const valor = Number(mov.valor_total || (Number(mov.quantidade_l) * Number(mov.preco_por_litro)))
                       const origemLabel: Record<string, string> = {
                         estoque_inicial: 'Estoque Inicial',
@@ -814,19 +816,19 @@ export function EstoqueCombustivel() {
                         <div
                           key={mov.id}
                           className={`flex items-start gap-3 rounded-lg border p-3 ${
-                            isEntrada ? 'border-green-500/30 bg-green-500/10' : 'border-red-500/30 bg-red-500/10'
+                            isEntrada ? 'border-green-500/30 bg-green-500/10' : isAjuste ? 'border-amber-500/30 bg-amber-500/10' : 'border-red-500/30 bg-red-500/10'
                           }`}
                         >
                           <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                            isEntrada ? 'bg-green-500/10 text-green-700 dark:text-green-300' : 'bg-red-500/10 text-red-700 dark:text-red-300'
+                            isEntrada ? 'bg-green-500/10 text-green-700 dark:text-green-300' : isAjuste ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300' : 'bg-red-500/10 text-red-700 dark:text-red-300'
                           }`}>
-                            {isEntrada ? '↓' : '↑'}
+                            {isEntrada ? '↓' : isAjuste ? '↕' : '↑'}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex justify-between items-start">
                               <div>
                                 <p className="text-sm font-semibold text-content-strong">
-                                  {isEntrada ? 'Entrada' : 'Saída'} — {Number(mov.quantidade_l).toLocaleString('pt-BR')} L
+                                  {tipoLabel} — {Number(mov.quantidade_l).toLocaleString('pt-BR')} L
                                 </p>
                                 <p className="text-xs text-content-muted">
                                   {(() => {

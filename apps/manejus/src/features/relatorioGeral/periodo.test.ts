@@ -11,7 +11,8 @@ describe('período do relatório geral', () => {
   it('valida datas obrigatórias, ordem e limite', () => {
     expect(validarPeriodoRelatorio('', '')).toContain('Informe')
     expect(validarPeriodoRelatorio('2026-09-02', '2026-09-01')).toContain('posterior')
-    expect(validarPeriodoRelatorio('2026-08-01', '2026-09-01')).toContain('31 dias')
+    expect(validarPeriodoRelatorio('2026-08-01', '2027-02-01')).toContain('180 dias')
+    expect(validarPeriodoRelatorio('2026-08-01', '2027-01-27')).toBeNull()
     expect(validarPeriodoRelatorio('2026-08-01', '2026-08-31')).toBeNull()
   })
 

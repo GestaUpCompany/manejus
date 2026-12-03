@@ -38,7 +38,7 @@ function validarBody(body) {
     const inicio = new Date(`${body.dataInicio}T00:00:00Z`)
     const fim = new Date(`${body.dataFim}T00:00:00Z`)
     const dias = Math.floor((fim.getTime() - inicio.getTime()) / DIA_MS) + 1
-    if (!Number.isFinite(dias) || dias < 1 || dias > 31) return 'O período deve ter entre 1 e 31 dias'
+    if (!Number.isFinite(dias) || dias < 1 || dias > 180) return 'O período deve ter entre 1 e 180 dias'
   }
   if (tipos.some((tipo) => !isReportType(tipo)) || new Set(tipos).size !== tipos.length) return 'Relatório desconhecido ou duplicado'
   if (body.imagemCapaPath && !body.imagemCapaPath.startsWith(`${body.fazendaId}/capas/`)) return 'Imagem de capa inválida'
